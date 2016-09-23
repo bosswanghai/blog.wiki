@@ -13,7 +13,9 @@
 
 ### kafka原理
 
-作为一层中间中间存储介质，隔离生产者和消费者。
+作为一层中间中间存储介质，隔离生产者和消费者。 
+kafka producer端写入多个partition。partition之间的数据是不相同的，同一个partition的数据是有序的。同一个组的consumer消费partition的时候，每个consumer根据一定的策略消费一个或者多个partition，同一个partition只会被一个consumer消费，所以当partition不够用的时候，多余的consumer无法消费，为了保证性能，需要将partition的数量进行设置。
+partition可以配置多个备份，选取一个作为leader对外进行读写，协调信息在集群环境下由zookeeper保存。
 
 [kafka 存储原理](http://tech.meituan.com/kafka-fs-design-theory.html)
 
