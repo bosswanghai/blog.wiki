@@ -17,7 +17,7 @@ git branch -a 查看本地和远程所有分支
 ```
 git branch branch_name  创建分支不切换
 git checkout -b branch_name [from_branch_name] 创建分支并切换，后面的from_branch_name表示要从哪个分支生成新的分支，不写则是当前分支
-
+git checkout commit_id -b branch_name
 
 ```
 
