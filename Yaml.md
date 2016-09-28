@@ -59,12 +59,23 @@ websites:
  Python: python.org 
  Perl: use.perl.org
  
-{ languages: [ 'Ruby', 'Perl', 'Python' ],
-  websites: 
+aaa:
+-
+ YAML: yaml.org 
+ Ruby: ruby-lang.org 
+-
+ Python: python.org 
+ Perl: use.perl.org
+
+  { languages: [ 'Ruby', 'Perl', 'Python' ],
+
+   websites: 
    { YAML: 'yaml.org',
      Ruby: 'ruby-lang.org',
      Python: 'python.org',
      Perl: 'use.perl.org' } }
+
+   [{YAML: yaml.org, Ruby: ruby-lang.org },{Python: python.org, Perl: use.perl.org}]
 ```
 
 * 纯量（scalars）：单个的、不可再分的值
