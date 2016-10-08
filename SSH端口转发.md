@@ -33,7 +33,7 @@ A建立本地 7001端口到远程： ssh -L 7001:localhost(远程localhost或127
 
 * 远程转发
 
-sshclient(c)-->sshclient(A)
+sshclient(c)-->sshserver(A)
 
 `ssh -R <local port>:<remote host>:<remote port> <SSH hostname>`
 
