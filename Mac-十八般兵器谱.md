@@ -3,6 +3,17 @@
 1. 打开 QQ 你有几种方法？
 2. 大家都是怎么进行知识搜集管理的？好用的团队协作工具？
 
+装光盘镜像文件 （dmg）
+hdiutil attach DarwinPorts-1.2-10.4.dmg
+一般会自动装载到 /Volumes 下
+cd /Volumes/DarwinPorts-1.2/
+用系统管理员权限安装 目标文件夹 “/Application”
+sudo installer -pkg DarwinPorts-1.2.pkg -target &quot;/Application&quot;
+卸载 Dmg
+hdiutil detach /Volumes/DarwinPorts-1.2/
+
+
+
 ## 概述
 
 我使用的最后一个 Windows 操作系统是 win 7，然后就转到了 Mac，后边的 Windows 系统没再用过。转到 Mac 系统以后，自然而然地，在日常的使用中会对比这两种系统的优劣短长，下面略微谈下我的感受。
