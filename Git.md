@@ -1,3 +1,6 @@
+# Git
+
+
 ### git 分支管理：
 
    [从0开始github](http://stormzhang.com/github/2016/06/19/learn-github-from-zero-summary/)
@@ -18,6 +21,7 @@ git branch -a 查看本地和远程所有分支
 git branch branch_name  创建分支不切换
 git checkout -b branch_name [from_branch_name] 创建分支并切换，后面的from_branch_name表示要从哪个分支生成新的分支，不写则是当前分支
 git checkout commit_id -b branch_name
+
 
 ```
 
@@ -117,7 +121,9 @@ branch也会显示修改的内容，如果修改branch分支里的内容，提�
   git add .
   git commit
   
+* `查看文件是由谁提交的`
 
+git blame file
 
 ### 补充点
 
@@ -147,5 +153,8 @@ ref: refs/heads/branch1
 255c72541e5b334b266ce9dcf29f735e7bd3a5e8
 ```
 
+
+### 疑问点
+MR 和 PR 在合并的时候默认会产生一个合并提交，但是如果在合并的时候勾选了“Fast-Forward 模式合并”，服务器会在合并的时候判断该 MR 或者 PR 是否符合“快进模式”合并，如果符合则会按照“快进模式”合并，不产生合并提交，如果是不符合“快进模式”合并的情况，则忽略该选项，依然以产生合并提交的方式合并。这个选项相当于 git merge 的 --ff 参数。
 
 
