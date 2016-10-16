@@ -35,18 +35,79 @@ curl -XGET "http://localhost:9200/music/songs/1"
 {"_index":"music","_type":"songs","_id":"1","_version":1,"found":true,"_source":
 { "name": "Deck the Halls", "year": 1885, "lyrics": "Fa la la la la" }}
 
+curl -XGET "http://localhost:9200/music/songs/1/_source"
+只查看实际的内容
+
+
 更新文档
+
+全量更新
 curl -XPUT "http://localhost:9200/music/lyrics/1" -d '{ "name": 
 "Deck the Halls", "year": 1886, "lyrics": "Fa la la la la" }'
+
+局部更新
+# curl -XPOST 'http://127.0.0.1:9200/logstash-2015.06.21/testlog/AU4ew3h2nBE6n0qcyVJK/_update' -d '{
+    "doc" : {
+        "user" : "someone"
+    }
+}'
+
+
+
 
 删除文档
 curl -XDELETE "http://localhost:9200/music/lyrics/1"
 
+也支持通配符删除
+curl -XDELETE http://127.0.0.1:9200/logstash-2015.06.0*
+
 从文件中插入文档
 curl -XPUT "http://localhost:9200/music/lyrics/2" -d @caseyjones.json
 
+
+```
+
+##### 查询
+
+`?q=`后面的部分为query语法
+
+已经存储的数据结构如下
+
+```
+
+{"took":240,"timed_out":false,"_shards":{"total":27,"successful":27,"failed":0},"hits":{"total":1,"max_score":0.11506981,"hits":[{"_index":"logstash-2015.06.21","_type":"testlog","_id":"AU4ew3h2nBE6n0qcyVJK","_score":0.11506981,"_source":{
+    "date" : "1434966686000",
+    "user" : "chenlin7",
+    "mesg" : "first message into Elasticsearch"
+}}]}}
+
+```
+
+
+```
+全文检索: q=first
+
+单字段的全文检索： q=msg:first
+
+单字段精确索引： 数据字段加上双引号 q=msg:"first"
+
+多个索引条件组合：可以使用 NOT, AND 和 OR 来组合检索，注意必须是大写
+
+字段是否存在：_exists_:user 表示要求 user 字段存在，_missing_:user 表示要求 user 字段不存在；
+
+通配符：用 ? 表示单字母，* 表示任意个字母。比如 fir?t mess*；
+
+正则：需要比通配符更复杂一点的表达式，可以使用正则。比如 mesg:/mes{2}ages?/。注意 ES 中正则性能很差，而且支持的功能也不是特别强大，尽量不要使用。
+
+近似搜索：用 ~ 表示搜索单词可能有一两个字母写的不对，请 ES 按照相似度返回结果。比如 frist~；
+
+
+```
+
+```
+
 使用比较符
-curl -XGET "http://localhost:9200/music/lyrics/_search?q<year:1900
+curl -XGET "http://localhost:9200/music/lyrics/_search?q=year:1900
 
 
 限制字段
@@ -285,7 +346,6 @@ GET /megacorp/employee/_search
   }
 
 ```
-
 
 
 
